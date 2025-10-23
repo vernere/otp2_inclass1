@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Main with UTF-8",
+            "request": "launch",
+            "mainClass": "com.example.Main",
+            "projectName": "demo",
+            "vmArgs": [
+                "-Dfile.encoding=UTF-8",
+                "-Dconsole.encoding=UTF-8"
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}
