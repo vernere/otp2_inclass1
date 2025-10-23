@@ -2,8 +2,8 @@ pipeline {
     agent any
     
     tools {
-        maven 'MAVEN_HOME'
-        jdk 'JAVA_HOME'
+        maven 'Maven3'
+        jdk 'JDK17'
     }
 
     environment {
@@ -16,10 +16,12 @@ pipeline {
         stage('Build') {
             steps {
                 script {
-                    if (isUnix()) {
-                        sh 'mvn clean package -DskipTests'
-                    } else {
-                        bat 'mvn clean package -DskipTests'
+                    dir('demo') {
+                        if (isUnix()) {
+                            sh 'mvn clean package -DskipTests'
+                        } else {
+                            bat 'mvn clean package -DskipTests'
+                        }
                     }
                 }
             }
@@ -28,10 +30,12 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                    if (isUnix()) {
-                        sh 'mvn test'
-                    } else {
-                        bat 'mvn test'
+                    dir('demo') {
+                        if (isUnix()) {
+                            sh 'mvn test'
+                        } else {
+                            bat 'mvn test'
+                        }
                     }
                 }
             }
@@ -62,8 +66,8 @@ pipeline {
 
     post {
         always {
-            junit(testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true)
-            jacoco(execPattern: '**/target/jacoco.exec', classPattern: '**/target/classes', sourcePattern: '**/src/main/java', inclusionPattern: '**/*.class', exclusionPattern: '')
+            junit(testResults: '**/demo/target/surefire-reports/*.xml', allowEmptyResults: true)
+            jacoco(execPattern: '**/demo/target/jacoco.exec', classPattern: '**/demo/target/classes', sourcePattern: '**/demo/src/main/java', inclusionPattern: '**/*.class', exclusionPattern: '')
         }
     }
 }
